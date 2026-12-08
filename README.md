@@ -27,3 +27,8 @@ In `jpc_research/manuscript_cace`, compile with `pdflatex -output-directory=buil
 | Attachment 8. Heat No. 6C02060.xlsb | 12224247 | `f135704ec92aa9418ae3d8c03b7c31ef4af27976b35fabf8430c5a8cdbfd0072` |
 | Attachment 9. Heat No. 6C02107.xlsb | 12944390 | `30e817ac542c4ca852730c9c39ea72eea39199c7750acdb24fd5d8e9305cfb56` |
 | Attachment 10. Heat No. 6C02108.xlsb | 13021834 | `06d915ba1c186da76b60a110bddf51b9a52944f623ad9e55eef02bc40cd4d90e` |
+
+
+## License
+
+The authors' analysis code, scripts, and reproduction tools in this repository are released under the [MIT License](LICENSE); the nested helper subtree under `jpc_research/manuscript_ist/reproducibility_ist/` retains its original MIT license notice. This license does not apply to the manuscript text or figures, nor to third-party industrial BOF workbooks or the IndPenSim V3 dataset, which remain subject to their respective original terms.

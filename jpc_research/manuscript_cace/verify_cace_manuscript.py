@@ -101,7 +101,7 @@ def main():
     expected=load(pkg/'jpc_research/manuscript_ist/reproducibility_ist/results/reference_inputs.json')['input_sha256']
     assert len(manifest)==10 and {v['filename']:v['sha256'] for v in manifest}==expected
     entries={n:h for h,n in (l.split('  ',1) for l in (pkg/'SHA256SUMS.txt').read_text().splitlines())}
-    actual={x.relative_to(pkg).as_posix() for x in pkg.rglob('*') if x.is_file() and x.name!='SHA256SUMS.txt'}
+    actual={x.relative_to(pkg).as_posix() for x in pkg.rglob('*') if x.is_file() and x.name!='SHA256SUMS.txt' and '.git' not in x.relative_to(pkg).parts}
     assert set(entries)==actual
     for n,h in entries.items():
         x=pkg/n; assert x.suffix.lower() not in ('.xlsb','.npz') and x.name!='100_Batches_IndPenSim_V3.csv'
