@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, Rectangle
 from matplotlib.lines import Line2D
 
 HERE=Path(__file__).resolve().parent
@@ -26,22 +26,76 @@ def save(fig,name,png=False):
     plt.close(fig)
 def blank(ax): ax.set_axis_off()
 def diagram(abstract):
-    fig,ax=plt.subplots(figsize=(7.4,4.15 if abstract else 2.7),facecolor='white'); fig.subplots_adjust(left=.055,right=.945,bottom=.10,top=.94); blank(ax)
-    ax.set(xlim=(0,1),ylim=(0,1)); centers=[.115,.372,.628,.885]
-    stages=['Audit data\nand timing','Build baseline\ninformation tiers','Test split, support\nand tuning','Calibrate learning\nand inference']
-    for i,(x,label) in enumerate(zip(centers,stages)):
-        ax.add_patch(FancyBboxPatch((x-.10,.63),.20,.23,boxstyle='round,pad=.006,rounding_size=.018',fc='#FFFFFF',ec='#222222',lw=1.1)); ax.text(x,.745,label,ha='center',va='center',weight='bold',color='#111111')
-        if i<3: ax.add_patch(FancyArrowPatch((x+.110,.745),(centers[i+1]-.110,.745),arrowstyle='-|>',mutation_scale=9,color='#333333',lw=1.1))
-    for x,title,desc in [(.25,'BOF archive: 10 heats, OES','Random frames enlarge\nselected apparent gains'),(.75,'IndPenSim: 90 batches, Raman','Random frames generally\nattenuate the increment')]:
-        ax.add_patch(FancyBboxPatch((x-.225,.10),.45,.36,boxstyle='round,pad=.008,rounding_size=.018',fc='#EFEFEF',ec='#CCCCCC',lw=.8))
-        ax.text(x,.375,title,ha='center',va='center',weight='bold',color='#111111')
-        ax.plot([x-.17,x+.17],[.315,.315],color='#BDBDBD',lw=.8)
-        ax.text(x,.205,desc,ha='center',va='center',color='#222222',linespacing=1.3)
-    ax.plot([0,1],[.02,.02],alpha=0)
+    fig,ax=plt.subplots(figsize=(10.6,4.35),facecolor='white')
+    fig.subplots_adjust(left=.01,right=.99,bottom=.02,top=.98)
+    ax.set(xlim=(0,100),ylim=(0,42)); ax.set_axis_off()
+    gray='#EBEBEB'; ink='#222222'; white='#FFFFFF'
+    checks=[]
+    def rect(x0,x1,y0,y1,fill='none',ls='-',lw=1.1):
+        ax.add_patch(Rectangle((x0,y0),x1-x0,y1-y0,fc=fill,ec=ink,ls=ls,lw=lw))
+    def label(x,y,text,pt=8,bold=False,italic=False):
+        return ax.text(x,y,text,ha='center',va='center',fontsize=pt,fontfamily='DejaVu Serif',
+                       color=ink,weight='bold' if bold else 'normal',style='italic' if italic else 'normal')
+    def card(x0,x1,y0,y1,title,body,fill=white,ls='-',pt=8,title_pt=9.2):
+        rect(x0,x1,y0,y1,fill,ls,.9 if ls!='-' else 1.1)
+        rows=[title,*body] if title else body
+        for k,line in enumerate(rows):
+            t=label((x0+x1)/2,y1-(y1-y0)*(k+1)/(len(rows)+1),line,
+                    title_pt if title and k==0 else pt,bool(title and k==0))
+            checks.append((t,(x0,x1,y0,y1)))
+    def seg(a,b,ls='-'):
+        ax.plot([a[0],b[0]],[a[1],b[1]],color=ink,lw=1,ls=ls,zorder=1)
+    def arrow(a,b,ls='-'):
+        ax.add_patch(FancyArrowPatch(a,b,arrowstyle='-|>',mutation_scale=9,color=ink,
+                                    linewidth=1,linestyle=ls,shrinkA=0,shrinkB=0,zorder=2))
+    def bus(src,dst):
+        mid=(src[0][0]+dst[0][0])/2
+        ys=[y for _,y in src+dst]; seg((mid,min(ys)),(mid,max(ys)))
+        for x,y in src: seg((x,y),(mid,y))
+        for x,y in dst: arrow((mid,y),(x,y))
+    for x0,x1,title in [(1.5,18.5,'1. Data & timing audit'),(22,40.5,'2. Baseline info tiers'),
+                         (44,62,'3. Paired model arms'),(65.5,83,'4. Protocol diagnostics')]:
+        rect(x0,x1,10.5,37.5,ls='--'); label((x0+x1)/2,39.2,title,10.5,italic=True)
+    card(2.3,17.7,25,35.8,'BOF archive',['10 heats / 0.5 s / 2,047 ch','Archive units / 15, 30, 45 s'])
+    card(2.3,17.7,12.2,23,'IndPenSim V3 (sim.)',['90 batches / 0.2 h / 2,200 ch','Dense P and sparse assays'])
+    card(22.8,39.7,28.8,36,'Process baselines',['Progression and telemetry',r'O$_2$ spline / HGB; 22 + 5 vars'],gray)
+    card(22.8,39.7,20.4,27.4,'+ Target history',['BOF: ARX (0 s / 5 s aged)','IndPenSim: delayed assays (L)'])
+    card(22.8,39.7,11.8,19,'Spectral pipelines',['BOF: 16-D / 32-D OES','IndPenSim: 32 bands / PCA'])
+    card(44.8,61.2,28.8,36,'Baseline arm (a = 0)',['Same learner and tuning','Ridge / HGB; no spectra'],gray)
+    card(44.8,61.2,20.4,27.4,'Augmented arm (a = 1)',['Baseline + spectra','Train-only preprocessing'])
+    card(44.8,61.2,11.8,19,'Split contrast',['Whole-group holdout','vs. 3-seed random frames'])
+    rect(66.3,82.2,20.2,36); label(74.25,34.6,'Sensitivity & stress',9.2,bold=True)
+    card(66.8,74.0,27.0,32.8,'',['48-spec grid','score-9 (h05)'],gray,'--',7.4)
+    card(74.5,81.7,27.0,32.8,'',['20% late loss','match / fallback'],ls='--',pt=7.4)
+    card(66.8,74.0,21.0,26.5,'',['APC checks','1–60 / no Fpaa'],ls='--',pt=7.4)
+    card(74.5,81.7,21.0,26.5,'',['Lag sweep L','1, 4, 8, 12, 24 h'],ls='--',pt=7.4)
+    card(66.3,82.2,11.8,18.8,'Simulation calibration',[r'Learning (FP off/on, $\theta$)','Paired t, Walsh, frame-IID'])
+    card(86.2,98.8,13.5,35,'Paired audit',[r'$\Delta\mathrm{MAE}=R_1-R_0$',
+         r'$\Delta_{\rm rand}-\Delta_{\rm group}$',r'$=B_0-B_1$',
+         r'BOF: $-1.672$',r'IndPenSim: $+0.370$','(case-specific units)'],gray)
+    card(86.2,98.8,1.8,8.8,'Reporting',[r'Abs. & rel. $\Delta$MAE','Support & uncertainty'],ls='--',pt=7.4)
+    card(1.5,18.5,1.8,8.8,'Target & lag support',[r'Common rows $I_i$',r'Assay rule $t_k+L\leq t$'])
+    bus([(17.7,30.4),(17.7,17.6)],[(22.8,32.4),(22.8,23.9),(22.8,15.4)])
+    bus([(39.7,32.4),(39.7,23.9),(39.7,15.4)],[(44.8,32.4),(44.8,23.9),(44.8,15.4)])
+    bus([(61.2,32.4),(61.2,23.9),(61.2,15.4)],[(66.3,28.1),(66.3,15.3)])
+    bus([(82.2,28.1),(82.2,15.3)],[(86.2,24.2)])
+    arrow((18.5,5.3),(86.2,5.3),'--'); seg((84.6,5.3),(84.6,16.5),'--')
+    arrow((84.6,16.5),(86.2,16.5),'--')
+    label(51.8,7.0,r'Identical scoring rows $I_i$, prediction-time inputs, and batch-level aggregation (no frame-IID p-values)',8,italic=True)
+    fig.canvas.draw(); renderer=fig.canvas.get_renderer()
+    for t,(x0,x1,y0,y1) in checks:
+        box=t.get_window_extent(renderer).transformed(ax.transData.inverted())
+        if box.width>x1-x0-.55:
+            t.set_fontsize(t.get_fontsize()*(x1-x0-.65)/box.width)
+    fig.canvas.draw(); renderer=fig.canvas.get_renderer()
+    for t,(x0,x1,y0,y1) in checks:
+        box=t.get_window_extent(renderer).transformed(ax.transData.inverted())
+        assert box.x0>x0 and box.x1<x1 and box.y0>y0 and box.y1<y1, t.get_text()
     name='graphical_abstract' if abstract else 'fig1_audit_framework'
-    fig.savefig(F/(name+'.pdf'),bbox_inches='tight',pad_inches=.06)
+    fig.savefig(F/(name+'.pdf'),bbox_inches='tight',pad_inches=.06,facecolor='white')
     if abstract: fig.savefig(F/(name+'.png'),dpi=300,bbox_inches='tight',pad_inches=.06,facecolor='white')
     plt.close(fig)
+
 
 def delta(g,f):
     key={'hgb':'hgb_o2_oes_minus_hgb_o2','arx':'arx_oes_a10_minus_arx_a10'}[f]; z=S3[g]; get=lambda x:x['paired_oes_minus_base'][key]['mean']
