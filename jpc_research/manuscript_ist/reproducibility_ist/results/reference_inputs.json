@@ -1,0 +1,84 @@
+{
+  "input_sha256": {
+    "Attachment 1. Heat No. 6B03205.xlsb": "8c73aaefadb9c8d8c3f83b193d9b4583dcfdfb239446c69b7eacd4120820783c",
+    "Attachment 10. Heat No. 6C02108.xlsb": "06d915ba1c186da76b60a110bddf51b9a52944f623ad9e55eef02bc40cd4d90e",
+    "Attachment 2. Heat No. 6B03206.xlsb": "6a0558bcf4d02316e805fd566d441a21ff14f8c151d09dffc5a786608cf84c46",
+    "Attachment 3. Heat No. 6B03270.xlsb": "f8e48e3dfa90b6b4031746781913e85cfe07c7ad5c69c049f027163a141b9a54",
+    "Attachment 4. Heat No. 6B03271.xlsb": "ecf62c1c46a0ef94a6151d86f66e7c44b2a6005337c7d84735debcffed7a619a",
+    "Attachment 5. Heat No. 6C02057.xlsb": "f8b4e18a408a61bf1fed4303f9554ae1d4aec0a643da076cc1ddffe89a1a5d59",
+    "Attachment 6. Heat No. 6C02058.xlsb": "06da7f31ab390489a3efecd0b9047c4851ebfee12a09e86a284ba59fb178940e",
+    "Attachment 7. Heat No. 6C02059.xlsb": "c86b2a668c62e3089249e4e1b9ffd284351919c2a244c11ef86ed89ed5febba5",
+    "Attachment 8. Heat No. 6C02060.xlsb": "f135704ec92aa9418ae3d8c03b7c31ef4af27976b35fabf8430c5a8cdbfd0072",
+    "Attachment 9. Heat No. 6C02107.xlsb": "30e817ac542c4ca852730c9c39ea72eea39199c7750acdb24fd5d8e9305cfb56"
+  },
+  "leads": {
+    "CO": {
+      "per_heat": {
+        "h01": {
+          "lead_s": 29.5
+        },
+        "h02": {
+          "lead_s": 37.5
+        },
+        "h03": {
+          "lead_s": 36.0
+        },
+        "h04": {
+          "lead_s": 36.5
+        },
+        "h05": {
+          "lead_s": 35.5
+        },
+        "h06": {
+          "lead_s": 35.5
+        },
+        "h07": {
+          "lead_s": 29.0
+        },
+        "h08": {
+          "lead_s": 36.5
+        },
+        "h09": {
+          "lead_s": 37.5
+        },
+        "h10": {
+          "lead_s": 37.5
+        }
+      }
+    },
+    "CO2": {
+      "per_heat": {
+        "h01": {
+          "lead_s": 30.5
+        },
+        "h02": {
+          "lead_s": 32.0
+        },
+        "h03": {
+          "lead_s": 30.0
+        },
+        "h04": {
+          "lead_s": 31.5
+        },
+        "h05": {
+          "lead_s": 32.0
+        },
+        "h06": {
+          "lead_s": 31.5
+        },
+        "h07": {
+          "lead_s": 30.5
+        },
+        "h08": {
+          "lead_s": 31.5
+        },
+        "h09": {
+          "lead_s": 30.0
+        },
+        "h10": {
+          "lead_s": 31.5
+        }
+      }
+    }
+  }
+}

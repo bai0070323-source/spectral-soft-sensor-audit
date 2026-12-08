@@ -1,0 +1,18 @@
+{
+  "doi": "10.17632/pdnjz7zz5x.1",
+  "url": "https://data.mendeley.com/public-files/datasets/pdnjz7zz5x/files/e7007dff-4061-494f-a9f5-16c20f457d1d/file_downloaded",
+  "zip_bytes": 503792426,
+  "zip_sha256": "bc434c6cf96444fee3c915d434ac84e2a9c6492be4daebcfa4aed9cdff181f00",
+  "members": [
+    {
+      "name": "Mendeley_data/100_Batches_IndPenSim_Statistics.csv",
+      "bytes": 3904,
+      "sha256": "a4ad640a079af30a4e73bf327d9c535339089cf21c389918524bfa3cf6508d43"
+    },
+    {
+      "name": "Mendeley_data/100_Batches_IndPenSim_V3.csv",
+      "bytes": 2566827626,
+      "sha256": "169d32b7bb377179555f8d264143f8816ec4751ed1742c66bd873991e9b8e6d9"
+    }
+  ]
+}

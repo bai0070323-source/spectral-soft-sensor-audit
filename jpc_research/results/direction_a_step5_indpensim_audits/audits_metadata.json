@@ -1,0 +1,14 @@
+{
+  "smoke": false,
+  "lags": [
+    1,
+    4,
+    8,
+    12,
+    24
+  ],
+  "cache_sha256": "bc69fe33364213f504aff4e00eda4169f707ec0cf6a5255f1e67537507252710",
+  "random_seed": 2026,
+  "folds": 10,
+  "lag_note": "Scenario assumption, not verified assay release timing"
+}

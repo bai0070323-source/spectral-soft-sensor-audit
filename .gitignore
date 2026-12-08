@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/Data/*.xlsb
+data/indpensim/*.zip
+data/indpensim/*.csv
+data/indpensim/*.npz
+data/indpensim/extracted/
+data/indpensim/prepared_manifest.json
+jpc_research/manuscript_cace/build/
+jpc_research/results/direction_a_step5_indpensim/_smoke_gate/
+jpc_research/results/direction_a_step5_indpensim_audits/_smoke/

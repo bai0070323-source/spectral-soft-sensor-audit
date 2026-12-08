@@ -1,0 +1,74 @@
+{
+  "learning_seed": 20261206,
+  "inference_seed": 20261207,
+  "learning_repetitions": 200,
+  "inference_repetitions": 1500,
+  "n_values": [
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "theta_values": [
+    0.0,
+    0.2,
+    0.5,
+    1.0
+  ],
+  "d_effects": [
+    0.0,
+    0.2,
+    0.5,
+    1.0
+  ],
+  "fingerprint_features": 12,
+  "fingerprint_description": "Synthetic, independent per heat and held fixed within heat; not measured spectrum or furnace ID.",
+  "dgp_template": {
+    "template_heats": [
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10"
+    ],
+    "points_per_template": 96,
+    "brightness_feature_name": "brightness",
+    "brightness_feature_index": 28,
+    "brightness_cubic_oxygen_residual_scale": 0.7204936375223142,
+    "brightness_cubic_coefficients": [
+      7.851218150189197,
+      5.50856390377148,
+      -10.447053002446129,
+      6.0770665631322105
+    ],
+    "note": "Templates are drawn from all ten BOF heats; original gas targets are not used in the DGP."
+  },
+  "pilot_sd_by_gas": {
+    "CO": 0.709119025379742,
+    "CO2": 0.1238265711604304
+  },
+  "ar1": {
+    "phi": 0.85,
+    "frames_per_heat": 64,
+    "learning_noise_sd": 1.5
+  },
+  "signed_rank_dp_verified_against_bruteforce_n": [
+    5,
+    6,
+    9,
+    10
+  ],
+  "interpretation": [
+    "P(learned \u0394MAE<0) is not a type-I error rate.",
+    "Frame-IID method appears only as a simulation anti-example; no frame-level iid test is performed on real data.",
+    "The semi-synthetic learning experiment reuses ten BOF feature templates and is not external validation.",
+    "The stylized DGP and pilot SD do not prescribe a real-study margin or recruitment target."
+  ],
+  "scenario": "full prespecified simulation results"
+}

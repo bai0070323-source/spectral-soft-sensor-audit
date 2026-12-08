@@ -1,0 +1,51 @@
+{
+  "protocol": "Frozen LOHO specification curve; same matched rows within every paired contrast.",
+  "horizons_s": [
+    15,
+    30,
+    45
+  ],
+  "horizons_are_archived_offsets_not_measured_transport_times": true,
+  "families": [
+    "oxygen_hgb",
+    "oxygen_spline",
+    "arx_age0",
+    "arx_age5"
+  ],
+  "oes_representations": [
+    "bands16",
+    "full32"
+  ],
+  "ridge_alpha": 10.0,
+  "hgb": {
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 40,
+    "max_iter": 120,
+    "learning_rate": 0.06,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 2026
+  },
+  "expected_matched_rows": {
+    "15": 12699,
+    "30": 12399,
+    "45": 12099
+  },
+  "actual_matched_rows": {
+    "CO_15": 12699,
+    "CO_30": 12399,
+    "CO_45": 12099,
+    "CO2_15": 12699,
+    "CO2_30": 12399,
+    "CO2_45": 12099
+  },
+  "per_heat_anchor_max_abs_errors": {
+    "CO_oxygen_hgb": 0.0,
+    "CO_arx_age0": 0.0,
+    "CO2_oxygen_hgb": 0.0,
+    "CO2_arx_age0": 0.0
+  },
+  "metrics": "MAE per heat; equal-heat average; \u0394=OES MAE minus same-family no-OES MAE.",
+  "reg9": "Score-only removal of h05; every LOHO fit remains as in All-10.",
+  "inference": "No frame-level iid p-values or model-selection claim; declared grid only."
+}

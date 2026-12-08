@@ -1,0 +1,55 @@
+{
+  "note": "Third-party BOF workbooks are not redistributed. Digest values verify authorized copies; they do not grant access or redistribution rights.",
+  "files": [
+    {
+      "filename": "Attachment 1. Heat No. 6B03205.xlsb",
+      "bytes": 12633846,
+      "sha256": "8c73aaefadb9c8d8c3f83b193d9b4583dcfdfb239446c69b7eacd4120820783c"
+    },
+    {
+      "filename": "Attachment 2. Heat No. 6B03206.xlsb",
+      "bytes": 11426829,
+      "sha256": "6a0558bcf4d02316e805fd566d441a21ff14f8c151d09dffc5a786608cf84c46"
+    },
+    {
+      "filename": "Attachment 3. Heat No. 6B03270.xlsb",
+      "bytes": 12203551,
+      "sha256": "f8e48e3dfa90b6b4031746781913e85cfe07c7ad5c69c049f027163a141b9a54"
+    },
+    {
+      "filename": "Attachment 4. Heat No. 6B03271.xlsb",
+      "bytes": 12282213,
+      "sha256": "ecf62c1c46a0ef94a6151d86f66e7c44b2a6005337c7d84735debcffed7a619a"
+    },
+    {
+      "filename": "Attachment 5. Heat No. 6C02057.xlsb",
+      "bytes": 6916786,
+      "sha256": "f8b4e18a408a61bf1fed4303f9554ae1d4aec0a643da076cc1ddffe89a1a5d59"
+    },
+    {
+      "filename": "Attachment 6. Heat No. 6C02058.xlsb",
+      "bytes": 11683960,
+      "sha256": "06da7f31ab390489a3efecd0b9047c4851ebfee12a09e86a284ba59fb178940e"
+    },
+    {
+      "filename": "Attachment 7. Heat No. 6C02059.xlsb",
+      "bytes": 13807095,
+      "sha256": "c86b2a668c62e3089249e4e1b9ffd284351919c2a244c11ef86ed89ed5febba5"
+    },
+    {
+      "filename": "Attachment 8. Heat No. 6C02060.xlsb",
+      "bytes": 12224247,
+      "sha256": "f135704ec92aa9418ae3d8c03b7c31ef4af27976b35fabf8430c5a8cdbfd0072"
+    },
+    {
+      "filename": "Attachment 9. Heat No. 6C02107.xlsb",
+      "bytes": 12944390,
+      "sha256": "30e817ac542c4ca852730c9c39ea72eea39199c7750acdb24fd5d8e9305cfb56"
+    },
+    {
+      "filename": "Attachment 10. Heat No. 6C02108.xlsb",
+      "bytes": 13021834,
+      "sha256": "06d915ba1c186da76b60a110bddf51b9a52944f623ad9e55eef02bc40cd4d90e"
+    }
+  ]
+}

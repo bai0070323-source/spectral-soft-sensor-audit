@@ -1,0 +1,5 @@
+- Spectral gains depend on the information already available to the baseline.
+- Random splits can enlarge or attenuate the paired spectral increment.
+- IndPenSim split sensitivity persists in batches without Raman feedback.
+- Matched assay-delay scenarios change the estimated Raman gain.
+- Small absolute changes can correspond to sizeable relative MAE changes.
